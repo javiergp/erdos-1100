@@ -2,13 +2,13 @@
 
 Verified partial results toward **Erdős Problem #1100 (Part iii)** ([erdosproblems.com/1100](https://www.erdosproblems.com/1100), `FormalConjectures/ErdosProblems/1100.lean`, OEIS A325864):
 
-For squarefree $`n`$ with $`\omega(n) = k`$ distinct prime factors and sorted divisors $`1 = d_1 < \dots < d_{2^k} = n`$, let
+For squarefree $`n`$ with $`\omega(n) = k`$ distinct prime factors and sorted divisors $`1 = d_1 \lt \dots \lt d_{2^k} = n`$, let
 
-$$
+```math
 \tau_\perp(n) = \lvert \lbrace i : \gcd(d_i, d_{i+1}) = 1 \rbrace \rvert
 \qquad\text{and}\qquad
 g(k) = \max_{\substack{\omega(n) = k \\ n \text{ squarefree}}} \tau_\perp(n).
-$$
+```
 
 > **Honest Scope:** Part (iii) asks for the exact asymptotic growth rate of $`g(k)`$, currently bounded between $`\varphi^k/\sqrt{k}`$ and $`O(k^{-1/2}(3 \cdot 2^{-2/3})^k)`$. That asymptotic question **remains open**. This repository establishes verified exact values for $`k = 1 \dots 7`$, a strictly sharper uniform upper bound for all $`k \ge 1`$ with exact zero duality gap in the 3-constraint LP, and new explicit squarefree prime-product lower bounds for $`k = 8 \dots 14`$.
 
@@ -16,28 +16,28 @@ $$
 
 1. **Exact Values $`g(1) \dots g(7)`$ (Zero-Float Certified + Explicit Prime Witnesses):**
 
-$$
-g(1) = 1,\quad g(2) = 2,\quad g(3) = 4,\quad g(4) = 7,\quad g(5) = 13,\quad g(6) = 22,\quad g(7) = 38.
-$$
+   ```math
+   g(1) = 1,\quad g(2) = 2,\quad g(3) = 4,\quad g(4) = 7,\quad g(5) = 13,\quad g(6) = 22,\quad g(7) = 38.
+   ```
 
    - $`k = 1 \dots 4`$ are proved purely by hand (Theorem 3 gives exact equality $`U^*(k) = g(k)`$).
-   - $`k = 5, 6, 7`$ are certified in `certify_exact.c` with **zero floating-point trust**: every feasible chamber has a verified exact integer witness $`W \in \mathbb{Z}_{>0}^k`$, and every pruned wall/branch has a verified exact integer Farkas certificate $`\lambda \in \mathbb{Z}_{\ge 0}^m \setminus \lbrace 0 \rbrace`$ with $`\lambda^T C = 0`$ in `__int128` (**830,032** exact Farkas certificates and **254,938** exact primal witnesses, 0 fallbacks, ~11s runtime).
+   - $`k = 5, 6, 7`$ are certified in `certify_exact.c` with **zero floating-point trust**: every feasible chamber has a verified exact integer witness $`W \in \mathbb{Z}_{\gt 0}^k`$, and every pruned wall/branch has a verified exact integer Farkas certificate $`\lambda \in \mathbb{Z}_{\ge 0}^m \setminus \lbrace 0 \rbrace`$ with $`\lambda^T C = 0`$ in `__int128` (**830,032** exact Farkas certificates and **254,938** exact primal witnesses, 0 fallbacks, ~11s runtime).
    - Chamber counts for $`k = 1 \dots 6`$ match OEIS A009997 (`1, 1, 2, 14, 516, 124187`).
    - All lower bounds are witnessed by explicit squarefree prime products (e.g. $`g(7) = 38`$ is attained by $`n = 5 \cdot 11 \cdot 19 \cdot 127 \cdot 359 \cdot 769 \cdot 1249 = 45{,}761{,}814{,}693{,}485`$), so $`g(1 \dots 7)`$ does not even depend on the Prime Number Theorem.
 
 2. **Sharp Linear-Ramp Dual Upper Bound for All $`k \ge 1`$ (Theorem 3) & Zero Duality Gap (Theorem 4):**
-   - For every $`k \ge 1`$, $`t \in \mathbb{Z}`$, $`L > 0`$, setting $`y_a = \operatorname{clamp}((t-a)/L)`$ and $`w_u = \operatorname{clamp}(1-(2t-u)/L)`$ yields
+   - For every $`k \ge 1`$, $`t \in \mathbb{Z}`$, $`L \gt 0`$, setting $`y_a = \mathrm{clamp}((t-a)/L)`$ and $`w_u = \mathrm{clamp}(1-(2t-u)/L)`$ yields
 
-$$
-g(k) \le \left\lfloor 1 - y_1 + 2\sum_{a=1}^{k-1} y_a \binom{k}{a} + \sum_{u=2}^{k} w_u \binom{k}{u} \right\rfloor.
-$$
+     ```math
+     g(k) \le \left\lfloor 1 - y_1 + 2\sum_{a=1}^{k-1} y_a \binom{k}{a} + \sum_{u=2}^{k} w_u \binom{k}{u} \right\rfloor.
+     ```
 
    - Strictly improves both Erdős–Tenenbaum (1989) $`3(3 \cdot 2^{-2/3})^k`$ and Ross (June 2026) $`R(k)`$ for **every $`k \ge 1`$**, attaining exact equality for $`k = 1, 2, 3, 4`$.
    - Improves the asymptotic constant in front of $`\binom{k}{\lfloor k/3 \rfloor}`$ from $`(4, 5, 6)`$ to $`(\frac{7}{2}, \frac{9}{2}, \frac{45}{8})`$ for $`k \equiv 0, 1, 2 \pmod 3`$ ($`-12.5\%`$, $`-10.0\%`$, $`-6.25\%`$), yielding
 
-$$
-g(k) \le \left(\frac{27}{2^{7/3}\sqrt{\pi}} + o(1)\right) k^{-1/2} \left(3 \cdot 2^{-2/3}\right)^k.
-$$
+     ```math
+     g(k) \le \left(\frac{27}{2^{7/3}\sqrt{\pi}} + o(1)\right) k^{-1/2} \left(3 \cdot 2^{-2/3}\right)^k.
+     ```
 
    - Theorem 4 exhibits exact rational primal packings achieving $`(\frac{7}{2}, \frac{9}{2}, \frac{45}{8})`$, proving **zero duality gap** in the 3-constraint asymptotic LP.
 
