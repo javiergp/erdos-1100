@@ -23,9 +23,9 @@ where $`\omega(n)`$ is the number of distinct prime divisors of $`n`$. (This seq
 - Erdős–Tenenbaum [ErTe89, Theorem 1]: $`g(k) \le 3 \cdot (3 \cdot 2^{-2/3})^k`$ where $`3 \cdot 2^{-2/3} \approx 1.88988`$.
 - Ross (June–August 2026 notes, Zenodo `20767146`, `20769000`, `21790847`): $`g(k) \gg \varphi^k / \sqrt{k}`$ ($`\varphi = (1+\sqrt{5})/2 \approx 1.61803`$) and the elementary binomial bound
 
-  ```math
-  g(k) \le R(k) := \min_{0 \le t \le k} \left(2\sum_{j=0}^{t} \binom{k}{j} + \sum_{j=0}^{k-2t-2} \binom{k}{j}\right).
-  ```
+```math
+g(k) \le R(k) := \min_{0 \le t \le k} \left(2\sum_{j=0}^{t} \binom{k}{j} + \sum_{j=0}^{k-2t-2} \binom{k}{j}\right).
+```
 
 **Scope and Honesty Notice:** This work proves **verified partial results** toward Part (iii) — exact certified values for $`k = 1 \dots 7`$, a strictly sharper uniform upper bound beating both [ErTe89] and Ross (2026) for every $`k \ge 1`$ (with exact zero duality gap in the 3-constraint asymptotic LP), and new explicit squarefree prime-product lower bounds for $`k = 8 \dots 14`$. **Part (iii) itself remains open**: determining the exponential growth rate (with $`\varphi \le \liminf_{k\to\infty} g(k)^{1/k} \le \limsup_{k\to\infty} g(k)^{1/k} \le 3 \cdot 2^{-2/3}`$) is not resolved here.
 
@@ -68,9 +68,9 @@ For any $`w \in C`$, the $`2^k`$ subset sums $`w(S) = \sum_{j \in S} w_j`$ ($`S 
 1. *(Grade (a)):* $`g(k) \le \max_{C \in \mathcal{C}_k} \tau_\perp(C)`$.
 2. *(Grade (b), modulo the Prime Number Theorem):* Every open chamber $`C \in \mathcal{C}_k`$ is realized by infinitely many prime tuples $`p_1 \lt \dots \lt p_k`$, and consequently
 
-   ```math
-   g(k) = \max_{C \in \mathcal{C}_k} \tau_\perp(C).
-   ```
+```math
+g(k) = \max_{C \in \mathcal{C}_k} \tau_\perp(C).
+```
 
 *Proof.*
 **Part 1 (Elementary upper bound):** Let $`n = p_1 p_2 \cdots p_k`$ be any squarefree integer with distinct primes $`p_1 \lt p_2 \lt \dots \lt p_k`$, and set $`w_j = \log p_j`$ for $`1 \le j \le k`$. Clearly $`0 \lt w_1 \lt \dots \lt w_k`$, so $`w \in W_k`$. For any two distinct subsets $`S, T \subseteq [k]`$, the Fundamental Theorem of Arithmetic implies $`\prod_{j \in S} p_j \ne \prod_{j \in T} p_j`$, hence $`w(S) \ne w(T)`$. Therefore $`w \in W_k \setminus \bigcup \mathcal{H}_k`$ lies in a unique open chamber $`C \in \mathcal{C}_k`$. Because $`\log`$ is strictly increasing on $`(0, \infty)`$, the sorted order of the divisors $`d_S = \prod_{j \in S} p_j`$ coincides with $`\pi(C)`$, and $`\gcd(d_S, d_T) = 1 \iff S \cap T = \emptyset`$. Thus $`\tau_\perp(n) = \tau_\perp(C) \le \max_{C' \in \mathcal{C}_k} \tau_\perp(C')`$.
@@ -150,9 +150,9 @@ Directly enumerating all $`k = 7`$ chambers ($`|\mathcal{C}_7| = 264{,}282{,}062
 1. *(Complement symmetry):* For every $`0 \le t \le 127`$, $`B_{127 - t} = [7] \setminus B_t`$ (since $`w(S) + w([7]\setminus S) = w([7])`$ is constant).
 2. *(Exact half-merge score):* The first half $`(B_0, \dots, B_{63})`$ is an interleaving of a prefix $`L_0[0 \dots i-1]`$ of $`L_0 = (A_0, \dots, A_{63})`$ and a prefix $`L_1[0 \dots j-1]`$ of $`L_1 = (A_0 \cup \lbrace 7 \rbrace, \dots, A_{63} \cup \lbrace 7 \rbrace)`$ with $`i + j = 64`$, and
 
-   ```math
-   \tau_\perp(\pi_7) = 1 + \sum_{t=0}^{62} \Bigl(\mathbf{1}[B_t \cap B_{t+1} = \emptyset] + \mathbf{1}[B_t \cup B_{t+1} = [7]]\Bigr).
-   ```
+```math
+\tau_\perp(\pi_7) = 1 + \sum_{t=0}^{62} \Bigl(\mathbf{1}[B_t \cap B_{t+1} = \emptyset] + \mathbf{1}[B_t \cup B_{t+1} = [7]]\Bigr).
+```
 
    *(Proof:* The midpoint pair $`(B_{63}, B_{64}) = (B_{63}, [7]\setminus B_{63})`$ is always disjoint ($`+1`$). For each $`0 \le t \le 62`$, the mirror pair $`(B_{126-t}, B_{127-t}) = ([7]\setminus B_{t+1}, [7]\setminus B_t)`$ is disjoint if and only if $`B_t \cup B_{t+1} = [7]`$.)
 3. *(Necessary monotonicity from $`w_7 \gt w_6 \gt 0`$):* For every $`0 \le j \le 63`$, emitting $`L_1[j] = A_j \cup \lbrace 7 \rbrace`$ requires $`A_j`$ to have already appeared in $`L_0`$ (so $`i \ge j + 1`$), and whenever $`6 \notin A_j`$, $`w(A_j \cup \lbrace 7 \rbrace) \gt w(A_j \cup \lbrace 6 \rbrace)`$ requires $`A_j \cup \lbrace 6 \rbrace`$ to have already appeared in $`L_0`$ (so $`i \ge \mathrm{pos}_{\pi_6}(A_j \cup \lbrace 6 \rbrace) + 1`$). Furthermore, at $`s = i + j = 64`$, if $`B_{63} = L_0[i-1]`$ then $`B_{64} = [7] \setminus B_{63} = ([6] \setminus A_{i-1}) \cup \lbrace 7 \rbrace = A_{64-i} \cup \lbrace 7 \rbrace = L_1[j]`$ (using palindromy of $`\pi_6`$: $`A_{63-r} = [6]\setminus A_r`$), so $`L_1[j]`$ must be legal at $`i`$ ($`j \lt 64`$ and $`i \ge \mathrm{min\_i}[j+1]`$); if $`B_{63} = L_1[j-1]`$, then $`B_{64} = L_0[i]`$ requires $`i \lt 64`$.
@@ -183,15 +183,15 @@ N(a, b) = \lvert\lbrace (S, T) \in \mathcal{P} : |S| = a,\quad |T| = b \rbrace\r
 2. *(Left-endpoint uniqueness):* For every $`1 \le a \le k - 1`$, $`\sum_{b=1}^{k-a} N(a, b) \le \binom{k}{a}`$.
 3. *(Right-endpoint uniqueness with singleton saving):* Since $`\lbrace 1 \rbrace`$ is already used as the right endpoint of $`(\emptyset, \lbrace 1 \rbrace)`$,
 
-   ```math
-   \sum_{a=1}^{k-1} N(a, 1) \le \binom{k}{1} - 1, \qquad \sum_{a=1}^{k-b} N(a, b) \le \binom{k}{b} \quad (2 \le b \le k - 1).
-   ```
+```math
+\sum_{a=1}^{k-1} N(a, 1) \le \binom{k}{1} - 1, \qquad \sum_{a=1}^{k-b} N(a, b) \le \binom{k}{b} \quad (2 \le b \le k - 1).
+```
 
 4. *(Union injection [ErTe89]):* The map $`(S_i, S_{i+1}) \mapsto S_i \cup S_{i+1}`$ is injective on $`\mathcal{P}`$. Indeed, if $`i \lt j`$ and $`S_i \cup S_{i+1} = S_j \cup S_{j+1} = U`$, then $`S_i \cap S_{i+1} = S_j \cap S_{j+1} = \emptyset`$ implies $`d_i d_{i+1} = \prod_{p \in U} p = d_j d_{j+1}`$, contradicting $`d_i \lt d_{i+1} \le d_j \lt d_{j+1}`$. Consequently, for every $`2 \le u \le k`$,
 
-   ```math
-   \sum_{\substack{a, b \ge 1 \\ a + b = u}} N(a, b) \le \binom{k}{u}.
-   ```
+```math
+\sum_{\substack{a, b \ge 1 \\ a + b = u}} N(a, b) \le \binom{k}{u}.
+```
 
 **Theorem 3 (Linear-Ramp Dual Upper Bound, Grade (a)).** *For every integer $`k \ge 1`$, every integer $`t \in \mathbb{Z}`$, and every real number $`L \gt 0`$, define $`\mathrm{clamp}(x) = \min(1, \max(0, x))`$ and*
 
@@ -211,15 +211,15 @@ g(k) \le U(k; t, L) := \left\lfloor 1 - y_1 + 2\sum_{a=1}^{k-1} y_a \binom{k}{a}
 3. *(Strict improvement over Erdős–Tenenbaum 1989 for ALL $`k \ge 1`$):* $`U^*(k) \lt 2(3 \cdot 2^{-2/3})^k \lt 3(3 \cdot 2^{-2/3})^k`$ for every integer $`k \ge 1`$.
 4. *(Sharp residue-class asymptotics):* Write $`k = 3m + r`$ with $`m = \lfloor k/3 \rfloor`$ and $`r \in \lbrace 0, 1, 2 \rbrace`$. Choosing $`(t, L) = (m+1, 3)`$ for $`r = 0`$, $`(m+1, 2)`$ for $`r = 1`$, and $`(m+2, 4)`$ for $`r = 2`$ gives, as $`k \to \infty`$:
 
-   ```math
-   g(k) \le \bigl(C_r^* + o(1)\bigr)\binom{k}{\lfloor k/3 \rfloor}, \qquad C_0^* = \frac{7}{2},\quad C_1^* = \frac{9}{2},\quad C_2^* = \frac{45}{8},
-   ```
+```math
+g(k) \le \bigl(C_r^* + o(1)\bigr)\binom{k}{\lfloor k/3 \rfloor}, \qquad C_0^* = \frac{7}{2},\quad C_1^* = \frac{9}{2},\quad C_2^* = \frac{45}{8},
+```
 
    improving Ross's asymptotic constants $`(4, 5, 6)`$ by **12.5%**, **10.0%**, and **6.25%** respectively. On the uniform Stirling scale $`k^{-1/2}(3\cdot 2^{-2/3})^k`$ (since $`\binom{3m+r}{m} \sim \frac{3}{2\sqrt{\pi k}} 2^{-r/3} (3\cdot 2^{-2/3})^k`$), this yields
 
-   ```math
-   g(k) \le \left(\frac{27}{2^{7/3}\sqrt{\pi}} + o(1)\right) k^{-1/2}\left(3 \cdot 2^{-2/3}\right)^k \approx (3.02263 + o(1))\  k^{-1/2}\left(3 \cdot 2^{-2/3}\right)^k.
-   ```
+```math
+g(k) \le \left(\frac{27}{2^{7/3}\sqrt{\pi}} + o(1)\right) k^{-1/2}\left(3 \cdot 2^{-2/3}\right)^k \approx (3.02263 + o(1))\  k^{-1/2}\left(3 \cdot 2^{-2/3}\right)^k.
+```
 
 *Proof.*
 **Step 1 (Dual feasibility in 2 lines):** Let $`a, b \ge 1`$ with $`a + b \le k`$. If $`y_a = 1`$ or $`y_b = 1`$, then $`y_a + y_b + w_{a+b} \ge 1`$ immediately since $`y, w \ge 0`$. Otherwise $`y_a \lt 1`$ and $`y_b \lt 1`$, which implies $`y_a = \max(0, (t-a)/L) \ge (t-a)/L`$ and $`y_b \ge (t-b)/L`$, hence $`y_a + y_b \ge (2t - a - b)/L`$. Since $`w_{a+b} = \mathrm{clamp}(1 - (2t-a-b)/L) \ge 1 - (2t-a-b)/L`$ whenever $`2t - a - b \ge 0`$ (and $`w_{a+b} = 1`$ whenever $`2t - a - b \le 0`$), we obtain
@@ -266,21 +266,21 @@ Choosing $`t_0 \in \lbrace 0, \dots, k \rbrace`$ that attains the minimum $`R(k)
 **Step 6 (Sharp residue-class asymptotics):** Write $`k = 3m + r`$ ($`r \in \lbrace 0, 1, 2 \rbrace`$). For every fixed integer $`c \in \mathbb{Z}`$, $`\binom{k}{m+c} / \binom{k}{m} \to 2^c`$ as $`m \to \infty`$, and by dominated convergence (since $`\binom{k}{j-1}/\binom{k}{j} = j/(k-j+1) \le 1/2`$ for all $`j \le m`$, and $`\binom{k}{m+c}/\binom{k}{m}`$ decays geometrically for $`c \to -\infty`$), $`\sum_{a=1}^{m+c} \binom{k}{a} / \binom{k}{m} \to \sum_{i \le c} 2^i = 2^{c+1}`$. Similarly, using $`\binom{k}{2m + d} = \binom{k}{m + r - d}`$, $`\sum_{u = 2m + d}^{k} \binom{k}{u} / \binom{k}{m} \to 2^{r - d + 1}`$. Evaluating the three explicit choices:
 - **$`r = 0`$, $`(t, L) = (m+1, 3)`$:** $`y_a = 1`$ ($`a \le m-2`$), $`y_{m-1} = \frac{2}{3}`$, $`y_m = \frac{1}{3}`$; $`w_{2m} = \frac{1}{3}`$, $`w_{2m+1} = \frac{2}{3}`$, $`w_u = 1`$ ($`u \ge 2m+2`$).
 
-  ```math
-  \frac{U(3m; m+1, 3)}{\binom{3m}{m}} \longrightarrow 2\left(2^{-1} + \frac{2}{3}\cdot 2^{-1} + \frac{1}{3}\cdot 2^0\right) + \left(\frac{1}{3}\cdot 2^0 + \frac{2}{3}\cdot 2^{-1} + 2^{-1}\right) = \frac{7}{3} + \frac{7}{6} = \frac{7}{2}.
-  ```
+```math
+\frac{U(3m; m+1, 3)}{\binom{3m}{m}} \longrightarrow 2\left(2^{-1} + \frac{2}{3}\cdot 2^{-1} + \frac{1}{3}\cdot 2^0\right) + \left(\frac{1}{3}\cdot 2^0 + \frac{2}{3}\cdot 2^{-1} + 2^{-1}\right) = \frac{7}{3} + \frac{7}{6} = \frac{7}{2}.
+```
 
 - **$`r = 1`$, $`(t, L) = (m+1, 2)`$:** $`y_a = 1`$ ($`a \le m-1`$), $`y_m = \frac{1}{2}`$; $`w_{2m+1} = \frac{1}{2}`$, $`w_u = 1`$ ($`u \ge 2m+2`$).
 
-  ```math
-  \frac{U(3m+1; m+1, 2)}{\binom{3m+1}{m}} \longrightarrow 2\left(2^0 + \frac{1}{2}\cdot 2^0\right) + \left(\frac{1}{2}\cdot 2^0 + 2^0\right) = 3 + \frac{3}{2} = \frac{9}{2}.
-  ```
+```math
+\frac{U(3m+1; m+1, 2)}{\binom{3m+1}{m}} \longrightarrow 2\left(2^0 + \frac{1}{2}\cdot 2^0\right) + \left(\frac{1}{2}\cdot 2^0 + 2^0\right) = 3 + \frac{3}{2} = \frac{9}{2}.
+```
 
 - **$`r = 2`$, $`(t, L) = (m+2, 4)`$:** $`y_a = 1`$ ($`a \le m-2`$), $`y_{m-1} = \frac{3}{4}`$, $`y_m = \frac{1}{2}`$, $`y_{m+1} = \frac{1}{4}`$; $`w_{2m+1} = \frac{1}{4}`$, $`w_{2m+2} = \frac{1}{2}`$, $`w_{2m+3} = \frac{3}{4}`$, $`w_u = 1`$ ($`u \ge 2m+4`$).
 
-  ```math
-  \frac{U(3m+2; m+2, 4)}{\binom{3m+2}{m}} \longrightarrow 2\left(2^{-1} + \frac{3}{4}\cdot 2^{-1} + \frac{1}{2}\cdot 2^0 + \frac{1}{4}\cdot 2^1\right) + \left(\frac{1}{4}\cdot 2^1 + \frac{1}{2}\cdot 2^0 + \frac{3}{4}\cdot 2^{-1} + 2^{-1}\right) = \frac{15}{4} + \frac{15}{8} = \frac{45}{8}.
-  ```
+```math
+\frac{U(3m+2; m+2, 4)}{\binom{3m+2}{m}} \longrightarrow 2\left(2^{-1} + \frac{3}{4}\cdot 2^{-1} + \frac{1}{2}\cdot 2^0 + \frac{1}{4}\cdot 2^1\right) + \left(\frac{1}{4}\cdot 2^1 + \frac{1}{2}\cdot 2^0 + \frac{3}{4}\cdot 2^{-1} + 2^{-1}\right) = \frac{15}{4} + \frac{15}{8} = \frac{45}{8}.
+```
 
 Finally, by Stirling's formula,
 
