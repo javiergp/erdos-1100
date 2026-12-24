@@ -16,7 +16,7 @@ For each integer $`k \ge 1`$, define
 g(k) = \max\bigl\lbrace\tau_\perp(n) : n \in \mathbb{N},\quad  n \text{ squarefree},\quad  \omega(n) = k\bigr\rbrace,
 ```
 
-where $`\omega(n)`$ is the number of distinct prime divisors of $`n`$. (This sequence is OEIS A325864; note that $`g(0) = 0`$ by convention since $`n = 1`$ has no consecutive divisor pairs.)
+where $`\omega(n)`$ is the number of distinct prime divisors of $`n`$ (note that $`g(0) = 0`$ by convention since $`n = 1`$ has no consecutive divisor pairs).
 
 **Erdős Problem #1100, Part (iii)** asks to determine the growth rate of $`g(k)`$. Known bounds are:
 - Erdős–Simonovits [Er81h]: $`(\sqrt{2} + o(1))^k \lt g(k) \lt (2 - c)^k`$.

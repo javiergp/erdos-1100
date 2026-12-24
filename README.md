@@ -1,6 +1,6 @@
 # Erdős Problem #1100 (Part iii) — Exact Values $`g(1) \dots g(7)`$, Sharp Dual Upper Bounds & Prime Witnesses
 
-Verified partial results toward **Erdős Problem #1100 (Part iii)** ([erdosproblems.com/1100](https://www.erdosproblems.com/1100), `FormalConjectures/ErdosProblems/1100.lean`, OEIS A325864):
+Verified partial results toward **Erdős Problem #1100 (Part iii)** ([erdosproblems.com/1100](https://www.erdosproblems.com/1100), `FormalConjectures/ErdosProblems/1100.lean`):
 
 For squarefree $`n`$ with $`\omega(n) = k`$ distinct prime factors and sorted divisors $`1 = d_1 \lt \dots \lt d_{2^k} = n`$, let
 
